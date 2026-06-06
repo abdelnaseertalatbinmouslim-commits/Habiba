@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عالمنا الصغير</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff2a5f;
+            --bg-color: #120206;
+            --card-bg: rgba(255, 255, 255, 0.05);
+        }
+        body {
+            background-color: var(--bg-color);
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            padding-bottom: 70px;
+        }
+        header {
+            text-align: center;
+            padding: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            position: sticky;
+            top: 0;
+            background: rgba(18, 2, 6, 0.9);
+            z-index: 100;
+        }
+        header h2 { margin: 0; font-size: 1.2rem; }
+        header p { margin: 5px 0 0; font-size: 0.9rem; color: #aaa; }
+        
+        .container { padding: 20px; }
+        .section { display: none; animation: fadeIn 0.5s ease; }
+        .section.active { display: block; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .glass-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .counter-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; text-align: center; margin-top: 15px; }
+        .time-box { background: rgba(255, 42, 95, 0.2); padding: 10px 5px; border-radius: 10px; }
+        .time-box span { display: block; font-size: 1.2rem; font-weight: bold; color: var(--primary-color); }
+        .time-box small { font-size: 0.8rem; }
+
+        .promise-item { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .promise-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .promise-icon { font-size: 1.5rem; color: var(--primary-color); }
+        .promise-text h4 { margin: 0 0 5px 0; }
+        .promise-text p { margin: 0; font-size: 0.85rem; color: #bbb; line-height: 1.4; }
+
+        .message-card {
+            background: linear-gradient(45deg, #ff2a5f, #ff7b93);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(255, 42, 95, 0.3);
+        }
+
+        .photo-card { position: relative; border-radius: 15px; overflow: hidden; margin-bottom: 20px; }
+        .photo-card img { width: 100%; height: auto; display: block; }
+        .photo-caption { position: absolute; bottom: 0; left: 0; width: 100%; background: linear-gradient(transparent, rgba(0,0,0,0.8)); padding: 20px 10px 10px; text-align: center; box-sizing: border-box; font-weight: bold; }
+
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 0; width: 100%;
+            background: #1a050a; display: flex; justify-content: space-around;
+            padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.1); z-index: 1000;
+        }
+        .nav-item { text-align: center; color: #888; cursor: pointer; font-size: 0.8rem; transition: color 0.3s; }
+        .nav-item.active { color: var(--primary-color); }
+        .nav-item i { display: block; font-size: 1.2rem; margin-bottom: 4px; }
+
+        #gift-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #120206; z-index: 2000;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: opacity 0.8s ease;
+        }
+        .btn-open {
+            background: var(--primary-color); color: white; padding: 15px 40px; border: none;
+            border-radius: 25px; font-size: 1.2rem; cursor: pointer; margin-top: 20px; font-weight: bold;
+            box-shadow: 0 4px 15px rgba(255, 42, 95, 0.5);
+        }
+
+        .app-footer {
+            text-align: center; margin-top: 30px; font-size: 0.85rem; color: #ff8fa3;
+            border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="gift-screen">
+        <h3 style="color: #ffd700;">⭐ هدية معمولة مخصوص</h3>
+        <h1 style="margin-top: 5px;">لحبيبة</h1>
+        <p style="text-align: center; color: #aaa; margin: 10px 20px;">افتحي الهدية وشوفي حكايتنا متقسمة كأنها تطبيق صغير معمول ليكي بس.</p>
+        <div style="font-size: 100px; margin: 20px 0;">🎁</div>
+        <button class="btn-open" onclick="openGift()">اتفتحت الهدية يا حبيبة 💖</button>
+    </div>
+
+    <header>
+        <h2>عبد الناصر & حبيبة</h2>
+        <p>عالمنا الصغير</p>
+    </header>
+
+    <div class="container">
+        <div id="home" class="section active">
+            <div class="glass-card" style="text-align: center;">
+                <h3 style="color: gold; margin-top: 0;">👑 ملكة قلبي</h3>
+                <h2>كل لحظة معاكي ليها مكان هنا</h2>
+                <p style="color: #aaa; font-size: 0.9rem;">دي مش صفحة وخلاص، دي هدية صغيرة فيها عدادنا، وعودي، رسايلي، صورنا، وآخر كلام من قلبي.</p>
+            </div>
+
+            <div class="glass-card">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <h4 style="margin: 0;">من 1 أغسطس 2022 📅</h4>
+                        <p style="margin: 5px 0 0; font-size: 0.8rem; color: #aaa;">بداية الحكاية اللي بتكبر كل يوم</p>
+                    </div>
+                </div>
+                
+                <h4 style="text-align: center; margin: 20px 0 5px;">منذ أن بدأت القصة</h4>
+                <div class="counter-grid" id="counter">
+                    </div>
+            </div>
+        </div>
+
+        <div id="promises" class="section">
+            <h3 style="text-align: center; margin-bottom: 20px;">وعودي ليكي</h3>
+            <div class="glass-card">
+                <div class="promise-item">
+                    <i class="fas fa-shield-alt promise-icon"></i>
+                    <div class="promise-text">
+                        <h4>هفضل سندك</h4>
+                        <p>في الفرح، في الزعل، وفي كل لحظة تحتاجي فيها حد جنبك.</p>
+                    </div>
+                </div>
+                <div class="promise-item">
+                    <i class="fas fa-heartbeat promise-icon"></i>
+                    <div class="promise-text">
+                        <h4>هكون أمانك</h4>
+                        <p>ضحكتك عندي أغلى من الدنيا، وراحتي لما أطمن عليكي.</p>
+                    </div>
+                </div>
+                <div class="promise-item">
+                    <i class="fas fa-infinity promise-icon"></i>
+                    <div class="promise-text">
+                        <h4>حبنا ملوش نهاية</h4>
+                        <p>كل يوم بيعدي علينا هيزود مكانتك في قلبي أكتر.</p>
+                    </div>
+                </div>
+                <div class="promise-item">
+                    <i class="fas fa-smile promise-icon"></i>
+                    <div class="promise-text">
+                        <h4>هضحكك حتى في أصعب يوم</h4>
+                        <p>حتى لو اليوم مقفل، المهم أشوف ضحكتك.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="messages" class="section">
+            <h3 style="text-align: center; margin-bottom: 20px;">رسايل صغيرة</h3>
+            <div class="message-card">إنتي أجمل نعمة في حياتي 💖</div>
+            <div class="message-card">وجودك بيخلي الدنيا منورة ✨</div>
+            <div class="message-card">ملكة قلبي للأبد 👑</div>
+            <div class="message-card">أنا محظوظ بيكي بطريقة مش عادية ❤️</div>
+            
+            <div class="glass-card" style="margin-top: 30px;">
+                <h3 style="color: var(--primary-color); text-align: center;">بحبك يا حبيبة.. للأبد</h3>
+                <p style="text-align: center; font-size: 0.9rem; line-height: 1.6;">"حبيبة".. كل كلمة هنا وكل صورة حطيتها جزء صغير من اللي حاسه بيكي. إنتي مش بس حبيبتي، إنتي بنتي وصحبتي وأماني. هفضل دايماً جنبك، وهيفضل حبنا بيكبر كل يوم عن اللي قبله. ربنا يخليكي ليا يا أغلى من عمري.</p>
+            </div>
+        </div>
+
+        <div id="gallery" class="section">
+            <h3 style="text-align: center; margin-bottom: 20px;">ذكرياتنا الحلوة</h3>
+            
+            <div class="photo-card">
+                <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="صورة">
+                <div class="photo-caption">أحلى صدفة في عمري ❤️</div>
+            </div>
+            <div class="photo-card">
+                <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="صورة">
+                <div class="photo-caption">ضحكتك هي حياتي ✨</div>
+            </div>
+            <div class="photo-card">
+                <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="صورة">
+                <div class="photo-caption">عالمي الخاص بيكي 🌍</div>
+            </div>
+        </div>
+
+        <footer class="app-footer">
+            <p>Developed with ❤️ by Eng. Abdel Nasser<br>Creator of Ramadan Kareem App</p>
+        </footer>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="switchTab('home', this)">
+            <i class="fas fa-home"></i>
+            البداية
+        </div>
+        <div class="nav-item" onclick="switchTab('promises', this)">
+            <i class="fas fa-hand-holding-heart"></i>
+            وعودي
+        </div>
+        <div class="nav-item" onclick="switchTab('messages', this)">
+            <i class="fas fa-envelope-open-text"></i>
+            رسايل
+        </div>
+        <div class="nav-item" onclick="switchTab('gallery', this)">
+            <i class="fas fa-images"></i>
+            صورنا
+        </div>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-romantic-acoustic-guitar-loop-2826.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // دالة فتح الهدية وتشغيل الصوت
+        function openGift() {
+            let giftScreen = document.getElementById('gift-screen');
+            let audio = document.getElementById('bg-music');
+            
+            // تشغيل الصوت
+            audio.play().catch(error => {
+                console.log("لم يتم تشغيل الصوت تلقائياً بسبب إعدادات المتصفح");
+            });
+
+            // إخفاء الهدية بتأثير سلس
+            giftScreen.style.opacity = '0';
+            setTimeout(() => {
+                giftScreen.style.display = 'none';
+            }, 800);
+        }
+
+        // التنقل بين الأقسام
+        function switchTab(tabId, element) {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            element.classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // العداد الزمني من 1 أغسطس 2022
+        const startDate = new Date("2022-08-01T00:00:00").getTime();
+
+        setInterval(() => {
+            const now = new Date().getTime();
+            const distance = now - startDate;
+
+            const years = Math.floor(distance / (1000 * 60 * 60 * 24 * 365.25));
+            const days = Math.floor((distance % (1000 * 60 * 60 * 24 * 365.25)) / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+            document.getElementById("counter").innerHTML = `
+                <div class="time-box"><span>${years}</span> <small>سنة</small></div>
+                <div class="time-box"><span>${days}</span> <small>يوم</small></div>
+                <div class="time-box"><span>${hours}</span> <small>ساعة</small></div>
+                <div class="time-box"><span>${minutes}</span> <small>دقيقة</small></div>
+            `;
+        }, 1000);
+    </script>
+</body>
+</html>
